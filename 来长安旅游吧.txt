@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>诡异长安</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'SimSun', '宋体', serif;
+            background: #0a0a0a url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23111111' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            color: #a8a8a8;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding-top: 15vh;
+        }
+        
+        .welcome {
+            font-size: 3.5rem;
+            color: #8b0000;
+            text-shadow: 0 0 10px #8b0000, 0 0 20px #8b0000;
+            margin-bottom: 2rem;
+            letter-spacing: 5px;
+            animation: flicker 4s infinite alternate;
+        }
+        
+        .goal {
+            font-size: 2.5rem;
+            color: #d4af37;
+            text-shadow: 0 0 5px #d4af37;
+            margin-top: 3rem;
+            opacity: 0;
+            animation: fadeIn 5s forwards 3s;
+        }
+        
+        .lantern {
+            position: absolute;
+            width: 40px;
+            height: 80px;
+            background: #8b0000;
+            border-radius: 20px;
+            box-shadow: 0 0 20px #8b0000;
+            animation: swing 8s infinite ease-in-out;
+        }
+        
+        .lantern:before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #d4af37;
+            border-radius: 50%;
+            top: -10px;
+            left: 10px;
+        }
+        
+        .lantern:after {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 15px;
+            background: #d4af37;
+            bottom: -15px;
+            left: 15px;
+        }
+        
+        .lantern1 {
+            top: 10%;
+            left: 15%;
+            animation-delay: 0s;
+        }
+        
+        .lantern2 {
+            top: 20%;
+            right: 20%;
+            animation-delay: 1s;
+        }
+        
+        .lantern3 {
+            bottom: 25%;
+            left: 25%;
+            animation-delay: 2s;
+        }
+        
+        .lantern4 {
+            bottom: 15%;
+            right: 15%;
+            animation-delay: 3s;
+        }
+        
+        .figure {
+            position: absolute;
+            width: 60px;
+            height: 120px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 30px 30px 0 0;
+            opacity: 0;
+            animation: appear 10s infinite;
+        }
+        
+        .figure:before {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 50%;
+            top: -20px;
+            left: 10px;
+        }
+        
+        .figure1 {
+            bottom: 10%;
+            left: 10%;
+            animation-delay: 5s;
+        }
+        
+        .figure2 {
+            bottom: 5%;
+            right: 10%;
+            animation-delay: 8s;
+        }
+        
+        .gate {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 200px;
+            background: linear-gradient(to bottom, #3a2618, #1a0f08);
+            border: 5px solid #5d4037;
+            border-bottom: none;
+            border-radius: 150px 150px 0 0;
+            box-shadow: 0 0 30px #8b0000;
+        }
+        
+        .gate:before {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 150px;
+            background: #5d4037;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 0;
+            border-radius: 50px 50px 0 0;
+        }
+        
+        .home-link {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #d4af37;
+            font-size: 2rem;
+            text-shadow: 0 0 10px #d4af37;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 20;
+        }
+        
+        .home-link:hover {
+            color: #ffd700;
+            text-shadow: 0 0 15px #ffd700;
+        }
+        
+        .fog {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(to top, rgba(10, 10, 10, 0.8), transparent);
+            animation: fogMove 20s infinite linear;
+        }
+        
+        @keyframes flicker {
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+                opacity: 1;
+                text-shadow: 0 0 10px #8b0000, 0 0 20px #8b0000;
+            }
+            20%, 24%, 55% {
+                opacity: 0.7;
+                text-shadow: 0 0 5px #8b0000;
+            }
+        }
+        
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @keyframes swing {
+            0%, 100% {
+                transform: rotate(-5deg);
+            }
+            50% {
+                transform: rotate(5deg);
+            }
+        }
+        
+        @keyframes appear {
+            0%, 90%, 100% {
+                opacity: 0;
+            }
+            10%, 80% {
+                opacity: 0.7;
+            }
+        }
+        
+        @keyframes fogMove {
+            0% {
+                background-position: 0 0;
+            }
+            100% {
+                background-position: 100px 0;
+            }
+        }
+        
+        .message {
+            position: absolute;
+            bottom: 250px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.2rem;
+            color: #a8a8a8;
+            text-align: center;
+            width: 80%;
+            max-width: 600px;
+            opacity: 0;
+            animation: fadeIn 5s forwards 7s;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .welcome {
+                font-size: 2.5rem;
+            }
+            
+            .goal {
+                font-size: 1.8rem;
+            }
+            
+            .gate {
+                width: 200px;
+                height: 150px;
+            }
+            
+            .home-link {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 灯笼元素 -->
+    <div class="lantern lantern1"></div>
+    <div class="lantern lantern2"></div>
+    <div class="lantern lantern3"></div>
+    <div class="lantern lantern4"></div>
+    
+    <!-- 诡异人影 -->
+    <div class="figure figure1"></div>
+    <div class="figure figure2"></div>
+    
+    <!-- 主要内容 -->
+    <div class="container">
+        <h1 class="welcome">诡异长安欢迎您</h1>
+        <h2 class="goal">最终目标：回家</h2>
+    </div>
+    
+    <!-- 底部雾气 -->
+    <div class="fog"></div>
+    
+    <!-- 城门 -->
+    <div class="gate">
+        <a href="https://df.qq.com/cp/a20240906fab/index-bing.html?msclkid=c962d030cf771de879d7b9311d7a3ba2" class="home-link" target="_blank">回家</a>
+    </div>
+    
+    <!-- 提示信息 -->
+    <div class="message">
+        你迷失在这座诡异的长安城中，四周弥漫着不安的气息。<br>
+        唯一的目标就是找到回家的路...但这座城似乎不想让你离开。
+    </div>
+
+    <script>
+        // 添加鼠标移动效果
+        document.addEventListener('mousemove', function(e) {
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            document.querySelector('.container').style.transform = `translate(-${x * 10}px, -${y * 10}px)`;
+        });
+        
+        // 随机闪烁效果
+        setInterval(() => {
+            const lanterns = document.querySelectorAll('.lantern');
+            const randomLantern = lanterns[Math.floor(Math.random() * lanterns.length)];
+            
+            randomLantern.style.animation = 'none';
+            setTimeout(() => {
+                randomLantern.style.animation = '';
+            }, 100);
+        }, 3000);
+        
+        // 添加键盘事件
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                document.body.style.background = 'linear-gradient(to bottom, #0a0a0a, #1a0a0a)';
+                setTimeout(() => {
+                    document.body.style.background = '#0a0a0a';
+                }, 500);
+            }
+        });
+    </script>
+</body>
+</html>
